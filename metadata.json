@@ -1,0 +1,6 @@
+{
+  "name": "AgriVerse",
+  "description": "Smart Agricultural Equipment Rental & GPS-Based Field Service Platform with verified area billing, live 3D farm visualization, and multilingual AI agronomy support.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

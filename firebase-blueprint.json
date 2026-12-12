@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and role metadata for Farmer, Owner, Operator, or Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "role": { "type": "string", "enum": ["farmer", "owner", "operator", "admin"] },
+        "village": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "verified": { "type": "boolean" },
+        "kycDocRef": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "phone", "role", "village", "district", "verified", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public profile for equipment owners and verified operators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["farmer", "owner", "operator"] },
+        "village": { "type": "string", "maxLength": 80 },
+        "verified": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "jobsCompleted": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "village", "verified", "rating", "jobsCompleted", "updatedAt"]
+    },
+    "FarmField": {
+      "title": "FarmField",
+      "description": "Registered agricultural land boundary polygon with computed geodesic area.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "cropType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "soilType": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "polygon": { "type": "array", "description": "Bounded coordinate vertices [{lat, lng}] up to 32 vertices." },
+        "areaSqMeters": { "type": "number" },
+        "areaAcres": { "type": "number" },
+        "areaHectares": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "cropType", "soilType", "village", "polygon", "areaSqMeters", "areaAcres", "areaHectares", "createdAt", "updatedAt"]
+    },
+    "EquipmentListing": {
+      "title": "EquipmentListing",
+      "description": "Agricultural machinery listed in the marketplace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 50 },
+        "horsepower": { "type": "number" },
+        "workingWidthMeters": { "type": "number" },
+        "village": { "type": "string", "maxLength": 80 },
+        "distanceKm": { "type": "number" },
+        "perAcreRate": { "type": "number" },
+        "hourlyRate": { "type": "number" },
+        "operatorIncluded": { "type": "boolean" },
+        "operatorRatePerHour": { "type": "number" },
+        "available": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "modelType": { "type": "string", "maxLength": 40 },
+        "specs": { "type": "string", "maxLength": 400 },
+        "maintenanceHours": { "type": "number" },
+        "nextServiceHours": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "name", "category", "horsepower", "workingWidthMeters", "village", "distanceKm", "perAcreRate", "hourlyRate", "operatorIncluded", "operatorRatePerHour", "available", "rating", "reviewCount", "modelType", "specs", "maintenanceHours", "nextServiceHours", "createdAt", "updatedAt"]
+    },
+    "ServiceBooking": {
+      "title": "ServiceBooking",
+      "description": "Equipment rental and live GPS field operation booking.",
+      "type": "object",
+      "properties": {
+        "farmerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "operatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equipmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equipmentName": { "type": "string", "maxLength": 100 },
+        "fieldId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fieldName": { "type": "string", "maxLength": 100 },
+        "pricingModel": { "type": "string", "enum": ["per_acre", "hourly", "hybrid"] },
+        "agreedPerAcreRate": { "type": "number" },
+        "agreedHourlyRate": { "type": "number" },
+        "transportCharge": { "type": "number" },
+        "operatorCharge": { "type": "number" },
+        "assignedAcres": { "type": "number" },
+        "completedAcres": { "type": "number" },
+        "elapsedMinutes": { "type": "number" },
+        "distanceTraveledKm": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "in_progress", "completed", "approved", "disputed", "cancelled"] },
+        "boundaryStatus": { "type": "string", "enum": ["pending", "inside", "outside"] },
+        "violationCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["farmerId", "ownerId", "operatorId", "equipmentId", "equipmentName", "fieldId", "fieldName", "pricingModel", "agreedPerAcreRate", "agreedHourlyRate", "transportCharge", "operatorCharge", "assignedAcres", "completedAcres", "elapsedMinutes", "distanceTraveledKm", "status", "boundaryStatus", "violationCount", "createdAt", "updatedAt"]
+    },
+    "GpsTrackPoint": {
+      "title": "GpsTrackPoint",
+      "description": "GPS telemetry coordinate and boundary status recorded during live field service.",
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "speedKmh": { "type": "number" },
+        "insideBoundary": { "type": "boolean" },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lat", "lng", "speedKmh", "insideBoundary", "recordedBy", "createdAt"]
+    },
+    "SmartInvoice": {
+      "title": "SmartInvoice",
+      "description": "Area-verified transparent agricultural service invoice.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verifiedAcres": { "type": "number" },
+        "ratePerAcre": { "type": "number" },
+        "hourlyCharge": { "type": "number" },
+        "transportCharge": { "type": "number" },
+        "operatorCharge": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "finalAmount": { "type": "number" },
+        "advancePaid": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "enum": ["advance_paid", "settled", "refunded", "disputed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "farmerId", "ownerId", "verifiedAcres", "ratePerAcre", "hourlyCharge", "transportCharge", "operatorCharge", "platformFee", "finalAmount", "advancePaid", "balanceDue", "paymentMethod", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "EquipmentReview": {
+      "title": "EquipmentReview",
+      "description": "Customer rating and review for equipment and operator.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equipmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "equipmentId", "farmerId", "reviewerName", "rating", "comment", "createdAt"]
+    },
+    "VillagePool": {
+      "title": "VillagePool",
+      "description": "Shared village equipment booking pool to split transportation costs.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "equipmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "equipmentName": { "type": "string", "maxLength": 100 },
+        "targetAcres": { "type": "number" },
+        "committedAcres": { "type": "number" },
+        "participantCount": { "type": "number" },
+        "transportCostTotal": { "type": "number" },
+        "scheduledDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["open", "locked", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorName", "village", "equipmentId", "equipmentName", "targetAcres", "committedAcres", "participantCount", "transportCostTotal", "scheduledDate", "status", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "User alerts for bookings, GPS boundary violations, payments, and maintenance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "enum": ["boundary", "booking", "payment", "maintenance", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt"]
+    },
+    "ServiceDispute": {
+      "title": "ServiceDispute",
+      "description": "Billing or coverage dispute tracked for administrator resolution.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "raisedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "resolved", "refunded"] },
+        "resolutionNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "raisedBy", "reason", "status", "resolutionNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with PII isolation."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII profiles for equipment owners and operators."
+    },
+    "/fields/{fieldId}": {
+      "schema": { "$ref": "#/entities/FarmField" },
+      "description": "Registered agricultural land polygons owned by farmers."
+    },
+    "/equipment/{equipmentId}": {
+      "schema": { "$ref": "#/entities/EquipmentListing" },
+      "description": "Equipment marketplace catalog."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/ServiceBooking" },
+      "description": "Active and historical equipment bookings."
+    },
+    "/bookings/{bookingId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/GpsTrackPoint" },
+      "description": "Live GPS tracking telemetry subcollection per booking."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/SmartInvoice" },
+      "description": "Area-verified billing invoices."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/EquipmentReview" },
+      "description": "Equipment and operator customer reviews."
+    },
+    "/villagePools/{poolId}": {
+      "schema": { "$ref": "#/entities/VillagePool" },
+      "description": "Community village equipment sharing pools."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User-scoped real-time notifications."
+    },
+    "/disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/ServiceDispute" },
+      "description": "Service and billing disputes."
+    }
+  }
+}
